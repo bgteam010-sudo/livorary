@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Livology — India's Liver Health Awareness Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --deep-green: #1A2E1A;
+    --forest: #2D4A2D;
+    --sage: #7A9E7A;
+    --gold: #C8952A;
+    --warm-gold: #E8B84B;
+    --rust: #8B3A0F;
+    --off-white: #FAF8F4;
+    --charcoal: #2A2A2A;
+    --mid-grey: #6B6B6B;
+    --border: #D9D2C5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(26,46,26,0.96);
+    backdrop-filter: blur(12px);
+    padding: 16px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+  }
+  .nav-logo img {
+    height: 70px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: all 0.3s ease;
+  }
+  .nav-logo img:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(200, 149, 42, 0.3);
+    box-shadow: 0 4px 12px rgba(200, 149, 42, 0.1);
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--warm-gold); }
+  .nav-cta {
+    background: var(--gold); color: #fff;
+    padding: 10px 22px; border-radius: 4px;
+    font-size: 0.82rem; font-weight: 600; text-decoration: none;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--warm-gold); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep-green);
+    display: flex; align-items: center;
+    padding: 120px 5% 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: radial-gradient(ellipse at 70% 40%, rgba(200,149,42,0.12) 0%, transparent 65%);
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center; width: 100%; max-width: 1200px; margin: 0 auto;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,149,42,0.15);
+    border: 1px solid rgba(200,149,42,0.3);
+    padding: 6px 14px; border-radius: 100px;
+    color: var(--warm-gold); font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    font-weight: 900; line-height: 1.08;
+    color: #fff; margin-bottom: 24px;
+  }
+  .hero h1 em { color: var(--warm-gold); font-style: italic; }
+  .hero p {
+    color: rgba(255,255,255,0.65);
+    font-size: 1.05rem; line-height: 1.75;
+    margin-bottom: 36px; max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: #fff;
+    padding: 14px 28px; border-radius: 4px;
+    font-weight: 600; font-size: 0.9rem;
+    text-decoration: none; letter-spacing: 0.3px;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--warm-gold); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.8);
+    padding: 14px 28px; border-radius: 4px;
+    font-weight: 500; font-size: 0.9rem;
+    text-decoration: none; transition: all 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--warm-gold); color: var(--warm-gold); }
+
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .stat-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 28px 24px;
+    transition: border-color 0.3s;
+  }
+  .stat-card:hover { border-color: rgba(200,149,42,0.3); }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem; font-weight: 900;
+    color: var(--warm-gold); line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label { color: rgba(255,255,255,0.5); font-size: 0.8rem; line-height: 1.4; }
+  .stat-source {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; color: rgba(200,149,42,0.5);
+    margin-top: 8px; display: block;
+  }
+
+  /* ─── SECTION COMMONS ─── */
+  section { padding: 90px 5%; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 12px; display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 900; line-height: 1.12;
+    color: var(--deep-green); margin-bottom: 16px;
+  }
+  .section-sub {
+    color: var(--mid-grey); font-size: 1rem;
+    line-height: 1.7; max-width: 560px;
+  }
+  .section-header { margin-bottom: 56px; }
+
+  /* ─── CRISIS BANNER ─── */
+  .crisis {
+    background: var(--deep-green);
+    padding: 70px 5%;
+  }
+  .crisis-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px; background: rgba(255,255,255,0.06);
+    border-radius: 16px; overflow: hidden;
+  }
+  .crisis-item {
+    background: var(--deep-green);
+    padding: 40px 36px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .crisis-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+  .crisis-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: #fff; margin-bottom: 10px;
+  }
+  .crisis-item p { color: rgba(255,255,255,0.55); font-size: 0.88rem; line-height: 1.65; }
+  .crisis-item .highlight { color: var(--warm-gold); font-weight: 600; }
+
+  /* ─── RESEARCH PAPERS ─── */
+  .research { background: var(--cream); }
+  .research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .paper-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px; padding: 28px;
+    transition: all 0.25s; position: relative;
+  }
+  .paper-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 8px 32px rgba(200,149,42,0.1);
+    transform: translateY(-2px);
+  }
+  .paper-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--gold);
+    background: rgba(200,149,42,0.08);
+    padding: 3px 10px; border-radius: 100px;
+    display: inline-block; margin-bottom: 14px;
+  }
+  .paper-card h3 {
+    font-size: 0.95rem; font-weight: 600;
+    color: var(--deep-green); line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  .paper-card p { font-size: 0.82rem; color: var(--mid-grey); line-height: 1.6; margin-bottom: 16px; }
+  .paper-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px; border-top: 1px solid var(--border);
+  }
+  .paper-journal { font-size: 0.75rem; color: var(--mid-grey); font-style: italic; }
+  .paper-link {
+    font-size: 0.75rem; font-weight: 600; color: var(--gold);
+    text-decoration: none; letter-spacing: 0.3px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .paper-link:hover { color: var(--rust); }
+
+  /* ─── ARTICLES ─── */
+  .articles-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+  .article-card {
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--border);
+    background: #fff; transition: all 0.25s;
+  }
+  .article-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.08); transform: translateY(-3px); }
+  .article-img {
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+    position: relative; overflow: hidden;
+  }
+  .article-img.green { background: linear-gradient(135deg, #1A2E1A, #2D4A2D); }
+  .article-img.gold { background: linear-gradient(135deg, #4A3000, #8B6000); }
+  .article-img.rust { background: linear-gradient(135deg, #5A1500, #8B3A0F); }
+  .article-body { padding: 24px; }
+  .article-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px; display: block;
+  }
+  .article-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700;
+    color: var(--deep-green); line-height: 1.4; margin-bottom: 10px;
+  }
+  .article-card p { font-size: 0.82rem; color: var(--mid-grey); line-height: 1.6; margin-bottom: 16px; }
+  .article-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 14px; border-top: 1px solid var(--border);
+  }
+  .article-author { font-size: 0.75rem; color: var(--mid-grey); }
+  .read-more {
+    font-size: 0.75rem; font-weight: 600; color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* ─── STATS SECTION ─── */
+  .stats-section { background: var(--deep-green); }
+  .stats-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 900; color: #fff;
+    text-align: center; margin-bottom: 60px;
+    line-height: 1.15;
+  }
+  .stats-headline em { color: var(--warm-gold); font-style: italic; }
+  .big-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .big-stat {
+    padding: 44px 32px;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+  }
+  .big-stat:last-child { border-right: none; }
+  .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 900; color: var(--warm-gold);
+    line-height: 1; margin-bottom: 10px;
+  }
+  .big-label { color: rgba(255,255,255,0.6); font-size: 0.85rem; line-height: 1.5; }
+  .big-src {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem; color: rgba(200,149,42,0.4);
+    margin-top: 8px; display: block;
+  }
+  .stats-divider {
+    height: 1px; background: rgba(255,255,255,0.06);
+    margin: 0; width: 100%;
+  }
+
+  /* ─── INGREDIENTS SECTION ─── */
+  .ingredients { background: var(--off-white); }
+  .ingredients-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+  .ingredient-card {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 12px; padding: 30px 26px;
+    transition: all 0.25s;
+  }
+  .ingredient-card:hover {
+    border-color: var(--sage);
+    box-shadow: 0 8px 28px rgba(122,158,122,0.12);
+  }
+  .ingredient-emoji { font-size: 2.2rem; margin-bottom: 16px; display: block; }
+  .ingredient-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--deep-green); margin-bottom: 6px;
+  }
+  .ingredient-hindi { font-size: 0.8rem; color: var(--gold); margin-bottom: 12px; font-style: italic; }
+  .ingredient-card p { font-size: 0.83rem; color: var(--mid-grey); line-height: 1.65; margin-bottom: 14px; }
+  .ingredient-study {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px;
+    font-size: 0.75rem; color: var(--charcoal);
+    line-height: 1.5; border-radius: 0 6px 6px 0;
+  }
+  .ingredient-study a { color: var(--gold); text-decoration: none; font-weight: 600; }
+
+  /* ─── PODCAST / DOCTOR SECTION ─── */
+  .podcast { background: var(--cream); }
+  .podcast-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .podcast-visual {
+    background: var(--deep-green);
+    border-radius: 20px; padding: 52px 40px;
+    position: relative; overflow: hidden;
+  }
+  .podcast-visual::before {
+    content: '';
+    position: absolute; top: -40%; right: -20%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(200,149,42,0.2) 0%, transparent 65%);
+    border-radius: 50%;
+  }
+  .podcast-icon { font-size: 4rem; margin-bottom: 20px; display: block; }
+  .podcast-visual h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; color: #fff; font-weight: 900; margin-bottom: 12px;
+  }
+  .podcast-visual p { color: rgba(255,255,255,0.55); font-size: 0.88rem; line-height: 1.65; }
+  .podcast-episodes { margin-top: 28px; }
+  .episode {
+    padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .ep-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--gold);
+    min-width: 28px;
+  }
+  .ep-title { font-size: 0.82rem; color: rgba(255,255,255,0.7); }
+  .ep-status {
+    margin-left: auto;
+    font-size: 0.65rem; padding: 3px 8px; border-radius: 100px;
+    font-weight: 600;
+  }
+  .ep-live { background: rgba(122,158,122,0.2); color: #7A9E7A; }
+  .ep-soon { background: rgba(200,149,42,0.15); color: var(--warm-gold); }
+
+  .doctor-content {}
+  .doctor-content .section-title { color: var(--deep-green); }
+  .doctor-benefits { margin: 32px 0; }
+  .benefit-row {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 18px 0; border-bottom: 1px solid var(--border);
+  }
+  .benefit-row:last-child { border-bottom: none; }
+  .benefit-icon {
+    width: 40px; height: 40px; min-width: 40px;
+    background: rgba(200,149,42,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .benefit-row h4 { font-size: 0.92rem; font-weight: 600; color: var(--deep-green); margin-bottom: 4px; }
+  .benefit-row p { font-size: 0.8rem; color: var(--mid-grey); line-height: 1.55; }
+
+  /* ─── AWARENESS TOPICS ─── */
+  .awareness { background: #fff; }
+  .topics-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .topic-item {
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex; gap: 16px; align-items: flex-start;
+    transition: all 0.2s;
+  }
+  .topic-item:hover { border-color: var(--gold); background: rgba(200,149,42,0.03); }
+  .topic-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 900;
+    color: rgba(200,149,42,0.2); min-width: 44px;
+    line-height: 1;
+  }
+  .topic-item h4 { font-size: 0.9rem; font-weight: 600; color: var(--deep-green); margin-bottom: 5px; }
+  .topic-item p { font-size: 0.78rem; color: var(--mid-grey); line-height: 1.55; }
+
+  /* ─── DOCTOR INVITE FORM ─── */
+  .invite { background: var(--deep-green); padding: 90px 5%; text-align: center; }
+  .invite h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 900; color: #fff;
+    line-height: 1.15; margin-bottom: 16px;
+  }
+  .invite h2 em { color: var(--warm-gold); font-style: italic; }
+  .invite p { color: rgba(255,255,255,0.55); font-size: 0.95rem; line-height: 1.7; margin-bottom: 40px; }
+  .invite-form {
+    display: flex; gap: 12px; max-width: 560px;
+    margin: 0 auto; flex-wrap: wrap; justify-content: center;
+  }
+  .invite-form input {
+    flex: 1; min-width: 220px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px; padding: 14px 18px;
+    color: #fff; font-size: 0.9rem; font-family: 'DM Sans', sans-serif;
+    outline: none;
+  }
+  .invite-form input::placeholder { color: rgba(255,255,255,0.3); }
+  .invite-form button {
+    background: var(--gold); color: #fff;
+    border: none; border-radius: 6px;
+    padding: 14px 28px; font-size: 0.88rem;
+    font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.3px; transition: background 0.2s;
+  }
+  .invite-form button:hover { background: var(--warm-gold); }
+  .invite-note { font-size: 0.75rem; color: rgba(255,255,255,0.3); margin-top: 16px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #111A11; padding: 60px 5% 36px;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; max-width: 1200px; margin: 0 auto;
+    padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-brand .nav-logo {
+    height: auto;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+  }
+  .footer-brand .nav-logo img {
+    height: 85px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    padding: 8px 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+  }
+  .footer-brand .nav-logo img:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(200, 149, 42, 0.25);
+    box-shadow: 0 4px 12px rgba(200, 149, 42, 0.08);
+  }
+  .footer-brand p { font-size: 0.82rem; color: rgba(255,255,255,0.4); line-height: 1.7; }
+  .footer-col h4 {
+    font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 1.5px; color: rgba(255,255,255,0.3);
+    margin-bottom: 18px;
+  }
+  .footer-col a {
+    display: block; font-size: 0.83rem; color: rgba(255,255,255,0.55);
+    text-decoration: none; margin-bottom: 10px; transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--warm-gold); }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 0.75rem; color: rgba(255,255,255,0.25); }
+  .disclaimer {
+    font-size: 0.72rem; color: rgba(255,255,255,0.2);
+    max-width: 520px; line-height: 1.6; text-align: right;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content > * { animation: fadeUp 0.7s ease both; }
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.35s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.5s; }
+  .hero-stats { animation: fadeUp 0.7s ease 0.4s both; }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--deep-green); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  @media (max-width: 900px) {
+    .hero-grid, .podcast-inner { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .research-grid, .articles-grid, .ingredients-grid { grid-template-columns: 1fr; }
+    .big-stats { grid-template-columns: 1fr 1fr; }
+    .crisis-inner { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .topics-list { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ─── -->
+<nav>
+  <div class="nav-logo">
+    <img src="https://assets.cdn.filesafe.space/P9wyHqsTpu2ZuSZEKUMf/media/69f08c0f011ebfb8f902b130.png" alt="Livology">
+  </div>
+  <ul class="nav-links">
+    <li><a href="#research">Research</a></li>
+    <li><a href="#articles">Articles</a></li>
+    <li><a href="#statistics">Statistics</a></li>
+    <li><a href="#ingredients">Ingredients</a></li>
+    <li><a href="#podcast">Podcast</a></li>
+    <li><a href="#doctors">For Doctors</a></li>
+  </ul>
+  <a href="#doctors" class="nav-cta">Partner With Us</a>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero">
+  <div class="hero-grid container">
+    <div class="hero-content">
+      <div class="hero-badge">🇮🇳 India's Liver Health Awareness Platform</div>
+      <h1>India Has a <em>Silent Liver Crisis</em> Nobody Is Talking About</h1>
+      <p>1 in 3 Indians has fatty liver disease. Most don't know it. Livology is building India's largest medically-accurate, doctor-backed liver health knowledge platform — because awareness is the first medicine.</p>
+      <div class="hero-actions">
+        <a href="#research" class="btn-primary">Explore Research</a>
+        <a href="#doctors" class="btn-outline">I'm a Doctor — Let's Talk</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-number">38.6%</div>
+        <div class="stat-label">Adults in India have Non-Alcoholic Fatty Liver Disease (NAFLD)</div>
+        <span class="stat-source">PMC / PubMed Meta-analysis, 2022</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2.17L</div>
+        <div class="stat-label">Indians died from cirrhosis in 2017 — nearly double from 1990</div>
+        <span class="stat-source">PMC Epidemiology of Liver Disease, India</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">56.5%</div>
+        <div class="stat-label">Diabetic Indians also have fatty liver — a silent double burden</div>
+        <span class="stat-source">SPRINT Study, PubMed 2014</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">18.3%</div>
+        <div class="stat-label">Of all global liver disease deaths — happen in India alone</div>
+        <span class="stat-source">PMC / WHO Global Burden, 2015</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CRISIS ─── -->
+<section class="crisis">
+  <div class="crisis-inner container">
+    <div class="crisis-item">
+      <span class="crisis-icon">🔇</span>
+      <h3>The Silent Epidemic</h3>
+      <p>Fatty liver disease causes <span class="highlight">no symptoms in its early stages</span>. Most patients discover it only when SGPT/SGOT shows up elevated on a routine blood test — often years after damage has begun.</p>
+    </div>
+    <div class="crisis-item">
+      <span class="crisis-icon">🍽️</span>
+      <h3>A Diet-Driven Crisis</h3>
+      <p>India's rapid shift to <span class="highlight">processed foods, refined oils, and sedentary work</span> has made NAFLD — once considered a Western disease — the most common liver condition in urban India today.</p>
+    </div>
+    <div class="crisis-item">
+      <span class="crisis-icon">💊</span>
+      <h3>Awareness Gap Is The Problem</h3>
+      <p>Most Indians never receive education about liver health. <span class="highlight">No school curriculum. No public campaigns.</span> Livology exists to change this — one medically-backed article at a time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RESEARCH PAPERS ─── -->
+<section class="research" id="research">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Peer-Reviewed Science</span>
+      <h2 class="section-title">Research That Every Indian Should Know</h2>
+      <p class="section-sub">We curate landmark research from PubMed, NCBI, and global journals — translated into plain language for Indian readers.</p>
+    </div>
+    <div class="research-grid">
+
+      <div class="paper-card">
+        <span class="paper-type">Meta-Analysis</span>
+        <h3>Prevalence of NAFLD in India: A Systematic Review and Meta-analysis</h3>
+        <p>The largest meta-analysis on Indian NAFLD data — analyzing 23,581 adult participants across multiple studies. Estimated pooled prevalence: 38.6% in adults. Approximately 1 in 3 Indians has NAFLD.</p>
+        <div class="paper-meta">
+          <span class="paper-journal">PMC / NCBI — Published 2022</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9168741/" target="_blank" class="paper-link">Read Paper →</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-type">Epidemiology</span>
+        <h3>Epidemiology of Liver Diseases in India — The Full Burden</h3>
+        <p>India alone contributes 18.3% of all global liver disease deaths. Cirrhosis deaths in India nearly doubled from 1990 to 2017. This paper maps the complete landscape of liver disease burden across India.</p>
+        <div class="paper-meta">
+          <span class="paper-journal">PMC / NCBI — Published 2022</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8958241/" target="_blank" class="paper-link">Read Paper →</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-type">Systematic Review</span>
+        <h3>Silymarin (Milk Thistle) as Antioxidant Therapy in Chronic Liver Disease</h3>
+        <p>A comprehensive 2024 review on Silymarin — the active compound in Milk Thistle — for hepatoprotection. Authors from Jawaharlal Nehru Medical College, Wardha, and Dr. Rajendra Gode Medical College, Amravati.</p>
+        <div class="paper-meta">
+          <span class="paper-journal">Cureus / PMC — Published 2024</span>
+          <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11404857/" target="_blank" class="paper-link">Read Paper →</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-type">Clinical Review</span>
+        <h3>Impact of Silymarin on Liver Enzyme Levels: A Systematic Review of 29 RCTs</h3>
+        <p>A 2023 systematic review of 29 randomized clinical trials covering 3,846 participants assessing Silymarin's effect on ALT, AST, and ALP levels — the key markers of liver inflammation and damage.</p>
+        <div class="paper-meta">
+          <span class="paper-journal">Cureus / PMC — Published 2023</span>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10667129/" target="_blank" class="paper-link">Read Paper →</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-type">Indian Study</span>
+        <h3>Indian Literature Review on NAFLD — Gastroenterology & Hepatology Perspective</h3>
+        <p>NAFLD prevalence in India ranges from 8.7% (rural West Bengal) to 53.5% (Chandigarh). NAFLD has emerged as one of India's leading causes of hepatocellular carcinoma and liver transplant.</p>
+        <div class="paper-meta">
+          <span class="paper-journal">Gastroenterology, Hepatology & Endoscopy — 2024</span>
+          <a href="https://journals.lww.com/ghep/fulltext/2024/04010/indian_literature_review_on_nonalcoholic_fatty.2.aspx" target="_blank" class="paper-link">Read Paper →</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-type">Population Study</span>
+        <h3>NAFLD in Type 2 Diabetes in India — The SPRINT Study</h3>
+        <p>Across 924 diabetic patients in 101 Indian cities, 56.5% had NAFLD. Prevalence was higher in females (60%) and varied by region — 44.1% in Western India, up to 72.4% in Northern states.</p>
+        <div class="paper-meta">
+          <span class="paper-journal">PubMed — Published 2014</span>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/24772746/" target="_blank" class="paper-link">Read Paper →</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-type">Cirrhosis Data</span>
+        <h3>Etiological Spectrum of Cirrhosis in India — Meta-analysis of 158 Studies</h3>
+        <p>Alcohol is the most common cause of cirrhosis in adult India. NAFLD-related cirrhosis is rising while viral hepatitis-related cirrhosis is falling. Covers 147 adult studies from across India.</p>
+        <div class="paper-meta">
+          <span class="paper-journal">Journal of Clinical & Experimental Hepatology — 2023</span>
+          <a href="https://www.sciencedirect.com/science/article/abs/pii/S0973688323007120" target="_blank" class="paper-link">Read Paper →</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-type">Global Burden</span>
+        <h3>Global Burden of Liver Disease: 2023 Update — Journal of Hepatology</h3>
+        <p>Liver disease causes 2 million deaths annually — 4% of all global deaths. Two-thirds occur in men. India, USA, and Thailand have the highest NASH-related hepatocellular carcinoma cases globally.</p>
+        <div class="paper-meta">
+          <span class="paper-journal">Journal of Hepatology — Published 2023</span>
+          <a href="https://www.journal-of-hepatology.eu/article/S0168-8278%252823%252900194-0/fulltext" target="_blank" class="paper-link">Read Paper →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── BIG STATISTICS ─── -->
+<section class="stats-section" id="statistics">
+  <div class="container">
+    <h2 class="stats-headline">The Numbers That <em>Should Alarm You</em></h2>
+    <div class="big-stats">
+      <div class="big-stat">
+        <div class="big-num">1 in 3</div>
+        <div class="big-label">Indian adults has Non-Alcoholic Fatty Liver Disease (NAFLD)</div>
+        <span class="big-src">PubMed Meta-analysis, PMC 2022</span>
+      </div>
+      <div class="big-stat">
+        <div class="big-num">35.4%</div>
+        <div class="big-label">Indian children have NAFLD — the generation most at risk</div>
+        <span class="big-src">PubMed / NCBI, Meta-analysis 2022</span>
+      </div>
+      <div class="big-stat">
+        <div class="big-num">2M+</div>
+        <div class="big-label">Deaths annually from liver disease worldwide — India leads</div>
+        <span class="big-src">Journal of Hepatology, 2023</span>
+      </div>
+      <div class="big-stat">
+        <div class="big-num">63.4%</div>
+        <div class="big-label">Obese Indian children already have fatty liver disease</div>
+        <span class="big-src">PMC Meta-analysis, 2022</span>
+      </div>
+    </div>
+    <div class="stats-divider"></div>
+    <div class="big-stats">
+      <div class="big-stat">
+        <div class="big-num">53.5%</div>
+        <div class="big-label">NAFLD prevalence in Chandigarh — highest reported in India</div>
+        <span class="big-src">Indian Lit Review, GHEP 2024</span>
+      </div>
+      <div class="big-stat">
+        <div class="big-num">217,896</div>
+        <div class="big-label">Indians died of cirrhosis in 2017 alone — 16.5% of global total</div>
+        <span class="big-src">PMC Hepatitis & CLD India, 2021</span>
+      </div>
+      <div class="big-stat">
+        <div class="big-num">18%</div>
+        <div class="big-label">Liver-related deaths in India are due to alcohol use disorder</div>
+        <span class="big-src">PMC, CLD India Epidemiology</span>
+      </div>
+      <div class="big-stat">
+        <div class="big-num">52%</div>
+        <div class="big-label">NAFLD prevalence rises among high-risk Indians (obese + diabetic)</div>
+        <span class="big-src">PubMed Meta-analysis, 2022</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ARTICLES ─── -->
+<section id="articles">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Doctor-Authored Articles</span>
+      <h2 class="section-title">Understanding Liver Health — In Plain Hindi & English</h2>
+      <p class="section-sub">Written by hepatologists, gastroenterologists, and nutritionists. No jargon. No fear-mongering. Just honest, accurate liver science for India.</p>
+    </div>
+    <div class="articles-grid">
+
+      <div class="article-card">
+        <div class="article-img green">🩸</div>
+        <div class="article-body">
+          <span class="article-tag">Diagnostics</span>
+          <h3>Your SGPT Is 65. Should You Panic? Here's Exactly What It Means</h3>
+          <p>SGPT (ALT) and SGOT (AST) are the most commonly elevated markers on Indian blood reports. This guide explains normal ranges, what elevation means, and when to see a doctor.</p>
+          <div class="article-footer">
+            <span class="article-author">Dr. Hepatology Expert, AIIMS</span>
+            <a href="https://www.lalpathlabs.com/blog/signs-of-high-sgpt-symptoms/#:~:text=to%20reduce%20it.-,What%20is%20Liver%20Health?,or%20even%20severe%20liver%20diseases." class="read-more">Read Article →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-img gold">🍛</div>
+        <div class="article-body">
+          <span class="article-tag">Diet & Lifestyle</span>
+          <h3>The Indian Kitchen and Fatty Liver: Which Foods Are Secretly Damaging Your Liver?</h3>
+          <p>Maida, refined oils, packaged snacks, and excessive sugar are silently building fatty deposits in Indian livers. A nutritionist breaks down what to eliminate and what to add.</p>
+          <div class="article-footer">
+            <span class="article-author">Bhupendra Vaidya, WHW Method</span>
+            <a href="#" class="read-more">Read Article →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-img rust">⚠️</div>
+        <div class="article-body">
+          <span class="article-tag">Awareness</span>
+          <h3>Fatty Liver Doesn't Hurt — That's Exactly Why It's So Dangerous</h3>
+          <p>Non-Alcoholic Fatty Liver Disease has no symptoms in its early stages. By the time most Indians feel something, the damage may already be significant. Early detection saves lives.</p>
+          <div class="article-footer">
+            <span class="article-author">Livology Medical Team</span>
+            <a href="https://www.nhs.uk/conditions/non-alcoholic-fatty-liver-disease/#:~:text=Do%20*%20eat%20a%20healthy%2C%20balanced%20diet.,week.%20*%20lose%20weight%20if%20you're%20overweight." class="read-more">Read Article →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-img green">🌿</div>
+        <div class="article-body">
+          <span class="article-tag">Ayurveda + Science</span>
+          <h3>Bhumi Amla and Kutki: Ancient Herbs That Modern Science Is Finally Validating</h3>
+          <p>Traditional Ayurvedic herbs for liver health are being studied in clinical trials. What does the research actually say about Bhumi Amla, Kutki, and Kalmegh for liver protection?</p>
+          <div class="article-footer">
+            <span class="article-author">Dr. Ayurvedic Research Expert</span>
+            <a href="https://qualityherbals.in/these-4-herbs-can-do-wonders-in-fatty-liver-problem/#:~:text=Conclusion:,the%20face%20of%20modern%20challenges." class="read-more">Read Article →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-img gold">🧬</div>
+        <div class="article-body">
+          <span class="article-tag">Emerging Science</span>
+          <h3>MAFLD vs NAFLD: Why Doctors Are Renaming Fatty Liver Disease — And What It Means For You</h3>
+          <p>The medical community has renamed NAFLD to MAFLD (Metabolic-Associated Fatty Liver Disease). This isn't just a name change — it changes who gets diagnosed and how.</p>
+          <div class="article-footer">
+            <span class="article-author">Livology Science Desk</span>
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10029949/" class="read-more">Read Article →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="article-card">
+        <div class="article-img rust">👶</div>
+        <div class="article-body">
+          <span class="article-tag">Children's Health</span>
+          <h3>1 in 3 Indian Children Has Fatty Liver. Here's What Every Parent Must Know</h3>
+          <p>The pediatric NAFLD crisis in India is silent and growing. Excess sugar, screen time, and processed food consumption in children is creating a generation with compromised liver health.</p>
+          <div class="article-footer">
+            <span class="article-author">Dr. Pediatric Gastroenterologist</span>
+            <a href="https://www.firstpost.com/lifestyle/world-liver-day-2026-fatty-liver-disease-in-children-pediatric-fatty-liver-child-liver-health-14001930.html" class="read-more">Read Article →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── INGREDIENTS SCIENCE ─── -->
+<section class="ingredients" id="ingredients">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Evidence-Based Ingredients</span>
+      <h2 class="section-title">Six Ingredients Backed by Published Science</h2>
+      <p class="section-sub">Livology's formula brings together Ayurvedic tradition and Western hepatology. Every ingredient has peer-reviewed research supporting its mechanism of action.</p>
+    </div>
+    <div class="ingredients-grid">
+
+      <div class="ingredient-card">
+        <span class="ingredient-emoji">🌸</span>
+        <h3>Milk Thistle (Silymarin)</h3>
+        <div class="ingredient-hindi">Silybum marianum</div>
+        <p>The world's most studied hepatoprotective herb. Silymarin protects liver cell membranes, reduces inflammation, and promotes liver cell regeneration. Used in European clinical practice for decades.</p>
+        <div class="ingredient-study">
+          📄 29 RCTs, 3,846 participants show significant reduction in ALT and AST. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10667129/" target="_blank">Read Study →</a>
+        </div>
+      </div>
+
+      <div class="ingredient-card">
+        <span class="ingredient-emoji">🌿</span>
+        <h3>Bhumi Amla</h3>
+        <div class="ingredient-hindi">Phyllanthus niruri — भूमि आमला</div>
+        <p>One of Ayurveda's most revered liver herbs. Studies show Phyllanthus niruri has significant anti-hepatitis B activity, reduces hepatic inflammation, and protects against chemical-induced liver damage.</p>
+        <div class="ingredient-study">
+          📄 Cochrane Database of Systematic Reviews covers Phyllanthus species for chronic hepatitis B. <a href="https://pubmed.ncbi.nlm.nih.gov/11687099/" target="_blank">Read Study →</a>
+        </div>
+      </div>
+
+      <div class="ingredient-card">
+        <span class="ingredient-emoji">🌱</span>
+        <h3>Kutki</h3>
+        <div class="ingredient-hindi">Picrorhiza kurroa — कुटकी</div>
+        <p>A Himalayan herb with powerful hepatoprotective and anti-inflammatory properties. Picrorhiza kurroa's active compound Picroside II reduces oxidative stress and liver enzyme elevation significantly.</p>
+        <div class="ingredient-study">
+          📄 Comparable to silymarin in experimental liver damage models. Studied in Indian Pharmacopoeial context. <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank">Explore PubMed →</a>
+        </div>
+      </div>
+
+      <div class="ingredient-card">
+        <span class="ingredient-emoji">🧪</span>
+        <h3>NAC (N-Acetyl Cysteine)</h3>
+        <div class="ingredient-hindi">N-Acetylcysteine</div>
+        <p>NAC is the precursor to glutathione — the liver's primary antioxidant. It is used in hospitals globally as first-line treatment for drug-induced liver injury (paracetamol overdose). Now studied for NAFLD.</p>
+        <div class="ingredient-study">
+          📄 Multiple RCTs show NAC reduces liver fat and improves enzyme levels in NAFLD patients. <a href="https://pubmed.ncbi.nlm.nih.gov/28067587/" target="_blank">Read Study →</a>
+        </div>
+      </div>
+
+      <div class="ingredient-card">
+        <span class="ingredient-emoji">🫚</span>
+        <h3>Dandelion Root Extract</h3>
+        <div class="ingredient-hindi">Taraxacum officinale</div>
+        <p>Dandelion root stimulates bile production and flow — supporting the liver's natural detoxification pathways. Rich in antioxidants including luteolin and zeaxanthin. Studied for NAFLD prevention.</p>
+        <div class="ingredient-study">
+          📄 Animal and cell studies show significant reduction in lipid accumulation in liver cells. <a href="https://pubmed.ncbi.nlm.nih.gov/27979138/" target="_blank">Read Study →</a>
+        </div>
+      </div>
+
+      <div class="ingredient-card">
+        <span class="ingredient-emoji">🟡</span>
+        <h3>Turmeric (Curcumin)</h3>
+        <div class="ingredient-hindi">Curcuma longa — हल्दी</div>
+        <p>India's most beloved spice has significant evidence for reducing liver inflammation, improving insulin sensitivity in NAFLD, and protecting against fibrosis. Bioavailability-enhanced forms show the best results.</p>
+        <div class="ingredient-study">
+          📄 Meta-analysis of 8 RCTs shows curcumin significantly reduces ALT, AST in NAFLD. <a href="https://pubmed.ncbi.nlm.nih.gov/30882190/" target="_blank">Read Study →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── AWARENESS TOPICS ─── -->
+<section class="awareness" id="awareness">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Content Library</span>
+      <h2 class="section-title">12 Liver Topics Every Indian Should Understand</h2>
+      <p class="section-sub">Our growing library of medically-reviewed articles covers every aspect of liver health — from early detection to reversal strategies.</p>
+    </div>
+    <div class="topics-list">
+      <div class="topic-item">
+        <div class="topic-num">01</div>
+        <div>
+          <h4>What is Fatty Liver? The Complete Guide for Indian Readers</h4>
+          <p>Grades 1, 2, and 3 explained — symptoms, diagnosis, and what elevated SGPT/SGOT numbers actually mean.</p>
+        </div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-num">02</div>
+        <div>
+          <h4>Can Fatty Liver Be Reversed? Here's What the Science Says</h4>
+          <p>Diet, exercise, and supplement protocols that have shown reversal in clinical studies — with realistic timelines.</p>
+        </div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-num">03</div>
+        <div>
+          <h4>Liver Detox: What's Real and What's a Marketing Lie</h4>
+          <p>Debunking detox myths while explaining what actually supports the liver's natural 500+ metabolic functions.</p>
+        </div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-num">04</div>
+        <div>
+          <h4>The Gut-Liver Axis: How Your Gut Health Destroys — or Rebuilds — Your Liver</h4>
+          <p>The microbiome-liver connection is one of the fastest-growing areas of hepatology. Here's what it means for you.</p>
+        </div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-num">05</div>
+        <div>
+          <h4>Liver Fibrosis vs Cirrhosis: Understanding the Stages Before It's Too Late</h4>
+          <p>The progression from fatty liver to fibrosis to cirrhosis — and the interventions that can halt each stage.</p>
+        </div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-num">06</div>
+        <div>
+          <h4>PCOS and Fatty Liver: The Connection Indian Women Are Never Told About</h4>
+          <p>Hormonal imbalance and insulin resistance create a perfect storm for liver damage in women with PCOS.</p>
+        </div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-num">07</div>
+        <div>
+          <h4>Liver and Weight Loss: Why You Can't Lose Weight If Your Liver Is Struggling</h4>
+          <p>The liver processes fat metabolism. A burdened liver directly causes weight resistance — even with caloric deficit.</p>
+        </div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-num">08</div>
+        <div>
+          <h4>Hepatitis B in India: What You Must Know About Vaccination and Testing</h4>
+          <p>India has 40 million Hepatitis B carriers. Most are undiagnosed. This article can save a life.</p>
+        </div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-num">09</div>
+        <div>
+          <h4>Medication-Induced Liver Damage: Which Common Drugs Are Hurting Indian Livers</h4>
+          <p>Paracetamol, statins, antibiotics, and even some Ayurvedic formulations can stress the liver when overused.</p>
+        </div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-num">10</div>
+        <div>
+          <h4>The Liver-Skin Connection: Acne, Pigmentation, and Liver Health</h4>
+          <p>Chronic acne, skin dullness, and excess pigmentation can be early signs of liver dysfunction, not just skin issues.</p>
+        </div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-num">11</div>
+        <div>
+          <h4>Alcohol and the Indian Liver: Understanding Alcohol-Related Liver Disease</h4>
+          <p>Non-judgmental, medically accurate guide to how alcohol damages the liver — and evidence-based recovery protocols.</p>
+        </div>
+      </div>
+      <div class="topic-item">
+        <div class="topic-num">12</div>
+        <div>
+          <h4>Protein and Your Liver: Is High-Protein Dieting Safe If You Have Fatty Liver?</h4>
+          <p>A question every gym-going Indian is asking. The evidence on protein metabolism, liver load, and what's actually safe.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PODCAST + DOCTOR ─── -->
+<section class="podcast" id="podcast">
+  <div class="container podcast-inner">
+    <div class="podcast-visual">
+      <span class="podcast-icon">🎙️</span>
+      <h3>The Livology Podcast</h3>
+      <p>Honest conversations with India's leading hepatologists, gastroenterologists, and nutritionists — in Hindi and English. No fear. No hype. Just science that saves lives.</p>
+      <div class="podcast-episodes">
+        <div class="episode">
+          <span class="ep-num">EP01</span>
+          <span class="ep-title">What Every Indian Needs to Know About Fatty Liver</span>
+          <span class="ep-status ep-live">Live</span>
+        </div>
+        <div class="episode">
+          <span class="ep-num">EP02</span>
+          <span class="ep-title">The SGPT Number: What Doctors See That Patients Don't</span>
+          <span class="ep-status ep-soon">Coming</span>
+        </div>
+        <div class="episode">
+          <span class="ep-num">EP03</span>
+          <span class="ep-title">Reversing NAFLD: A Hepatologist's Honest View</span>
+          <span class="ep-status ep-soon">Coming</span>
+        </div>
+        <div class="episode">
+          <span class="ep-num">EP04</span>
+          <span class="ep-title">Children & Fatty Liver — A Pediatric Gastroenterologist Speaks</span>
+          <span class="ep-status ep-soon">Coming</span>
+        </div>
+        <div class="episode">
+          <span class="ep-num">EP05</span>
+          <span class="ep-title">Ayurvedic Liver Care: What Science Validates and What It Doesn't</span>
+          <span class="ep-status ep-soon">Coming</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="doctor-content" id="doctors">
+      <span class="section-tag">For Doctors & Specialists</span>
+      <h2 class="section-title">We're Building India's Most Credible Liver Health Platform — And We Need You On It</h2>
+      <p class="section-sub" style="margin-bottom:0">Livology is inviting leading hepatologists, gastroenterologists, nutritionists, and internal medicine doctors to contribute articles, appear on our podcast, and become India's foremost voices in liver health awareness.</p>
+      <div class="doctor-benefits">
+        <div class="benefit-row">
+          <div class="benefit-icon">📢</div>
+          <div>
+            <h4>Reach 250,000+ Health-Conscious Indians</h4>
+            <p>Livology's founder has a 250K+ Instagram following in the nutrition and health space. Your insights will reach a massive, engaged audience that trusts medically-accurate information.</p>
+          </div>
+        </div>
+        <div class="benefit-row">
+          <div class="benefit-icon">🎙️</div>
+          <div>
+            <h4>Be Featured on The Livology Podcast</h4>
+            <p>A long-form, professionally produced podcast dedicated to liver health in India. We handle all production. You bring your expertise. Episodes are distributed across YouTube, Spotify, and JioSaavn.</p>
+          </div>
+        </div>
+        <div class="benefit-row">
+          <div class="benefit-icon">📝</div>
+          <div>
+            <h4>Publish Medically-Reviewed Articles Under Your Name</h4>
+            <p>Submit articles or review Livology content to ensure medical accuracy. Your byline, your institution, your credibility — reaching patients who need trusted information.</p>
+          </div>
+        </div>
+        <div class="benefit-row">
+          <div class="benefit-icon">🤝</div>
+          <div>
+            <h4>Help Shape India's Liver Health Narrative</h4>
+            <p>We are the only platform combining research-backed awareness with a founder who has helped 9,000+ patients transform their metabolic health using nutritional protocols.</p>
+          </div>
+        </div>
+      </div>
+      <a href="#invite" class="btn-primary">Apply to Be a Livology Expert →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── INVITE FORM ─── -->
+<section class="invite" id="invite">
+  <div class="container">
+    <h2>Join the <em>Livology Expert Network</em></h2>
+    <p>Whether you are a hepatologist at AIIMS, a gastroenterologist in practice, or a nutrition researcher — if you care about India's liver health crisis, we want to work with you. Share your details and our team will connect with you within 48 hours.</p>
+    <div class="invite-form">
+      <input type="text" placeholder="Your Name & Designation">
+      <input type="text" placeholder="Your Hospital / Institution">
+      <input type="email" placeholder="Your Email Address">
+      <button type="button">Apply Now →</button>
+    </div>
+    <p class="invite-note">For doctors, specialists, researchers, and health journalists. No commercial intent. Pure awareness mission.</p>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <img src="https://assets.cdn.filesafe.space/P9wyHqsTpu2ZuSZEKUMf/media/69f08c0f011ebfb8f902b130.png" alt="Livology">
+      </div>
+      <p>India's dedicated liver health awareness platform. Medically accurate. Research-backed. Built with the mission that every Indian deserves to understand how their liver works — and how to protect it.</p>
+      <p style="margin-top: 14px; font-size: 0.78rem; color: rgba(255,255,255,0.25);">Founded by Bhupendra Vaidya · Arogyaveda Nutriscience & Wellness Food Pvt. Ltd. · FSSAI Licensed</p>
+    </div>
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <a href="#research">Research Papers</a>
+      <a href="#articles">Articles</a>
+      <a href="#statistics">Statistics</a>
+      <a href="#ingredients">Ingredients</a>
+      <a href="#awareness">Awareness Topics</a>
+    </div>
+    <div class="footer-col">
+      <h4>Doctors</h4>
+      <a href="#podcast">The Podcast</a>
+      <a href="#doctors">Expert Network</a>
+      <a href="#invite">Submit an Article</a>
+      <a href="#invite">Podcast Application</a>
+    </div>
+    <div class="footer-col">
+      <h4>Livology Brand</h4>
+      <a href="#">Livology Supplement</a>
+      <a href="#">The WHW Method</a>
+      <a href="#">Arogyaveda</a>
+      <a href="#">Contact Us</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Livology · Arogyaveda Nutriscience & Wellness Food Pvt. Ltd. · All rights reserved</p>
+    <p class="disclaimer">This website is for educational and awareness purposes only. Content should not be taken as medical advice. Always consult a qualified healthcare professional for diagnosis and treatment of liver conditions.</p>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // Scroll-triggered fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.paper-card, .article-card, .ingredient-card, .topic-item, .stat-card, .big-stat, .crisis-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
