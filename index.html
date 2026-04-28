@@ -1099,12 +1099,12 @@
   <div class="container">
     <h2>Join the <em>Livology Expert Network</em></h2>
     <p>Whether you are a hepatologist at AIIMS, a gastroenterologist in practice, or a nutrition researcher — if you care about India's liver health crisis, we want to work with you. Share your details and our team will connect with you within 48 hours.</p>
-    <div class="invite-form">
-      <input type="text" placeholder="Your Name & Designation">
-      <input type="text" placeholder="Your Hospital / Institution">
-      <input type="email" placeholder="Your Email Address">
-      <button type="button">Apply Now →</button>
-    </div>
+    <form class="invite-form" id="googleSheetForm">
+      <input type="text" id="name" placeholder="Your Name & Designation" required>
+      <input type="text" id="institution" placeholder="Your Hospital / Institution" required>
+      <input type="email" id="email" placeholder="Your Email Address" required>
+      <button type="submit" id="submitBtn">Apply Now →</button>
+    </form>
     <p class="invite-note">For doctors, specialists, researchers, and health journalists. No commercial intent. Pure awareness mission.</p>
   </div>
 </section>
@@ -1172,6 +1172,34 @@
     el.style.transform = 'translateY(20px)';
     el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
     observer.observe(el);
+  });
+
+  // Google Sheets Form Submission
+  const form = document.getElementById('googleSheetForm');
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const institution = document.getElementById('institution').value;
+    const email = document.getElementById('email').value;
+
+    // Replace with your Google Apps Script URL
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbzqcPnLnW0MBc7Rn768rLT2J_9TxXI_k5gLrOpNa-HaF86QI7VI3EP_148sE7qmUhV9/exec';
+
+    const formData = new FormData();
+    formData.append('name', name);
+    formData.append('institution', institution);
+    formData.append('email', email);
+
+    fetch(scriptURL, { method: 'POST', body: formData })
+      .then(response => {
+        alert('✅ Thank you! Your application has been received. We will contact you within 48 hours.');
+        form.reset();
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('❌ There was an error. Please try again.');
+      });
   });
 </script>
 
